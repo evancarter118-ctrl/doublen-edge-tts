@@ -26,7 +26,12 @@ def generate_tts():
         voice = "my-MM-ThihaNeural"
 
     rate = str(data.get("rate", "+15%")).strip() or "+15%"
-    pitch = str(data.get("pitch", "0Hz")).strip() or "0Hz"
+    if not rate.startswith(("+", "-")):
+        rate = "+" + rate
+
+    pitch = str(data.get("pitch", "+0Hz")).strip() or "+0Hz"
+    if pitch == "0Hz" or not pitch.startswith(("+", "-")):
+        pitch = "+" + pitch
 
     tmp = tempfile.NamedTemporaryFile(delete=False, suffix=".mp3")
     tmp_path = tmp.name
